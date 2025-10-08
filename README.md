@@ -27,33 +27,43 @@ app/
   docker-compose.yml
 ```
 
+## Quick Start 🚀
+
+**One-command setup with everything included:**
+
+```bash
+bash scripts/complete-setup.sh
+```
+
+This automatically:
+- ✅ Downloads all AI models (~700MB)
+- ✅ Installs all dependencies  
+- ✅ Seeds database with sample data
+- ✅ Starts all services
+- ✅ Opens web interface at http://localhost:3000
+
+**For detailed setup instructions, see [SETUP.md](SETUP.md)**
+
 ## Prerequisites
 
 - Node.js 18+
 - Docker + Docker Compose
-- Python 3.11 (for local development outside containers)
+- Internet connection (for model downloads)
 
-### Download Required Models
+## Manual Setup (Alternative)
 
-Create a `models/` directory at repository root and add the following assets (paths match docker-compose mounts):
-
-| Component | Model | Source | Destination |
-|-----------|-------|--------|-------------|
-| STT       | `vosk-model-small-en-us-0.15` | [Vosk Models](https://alphacephei.com/vosk/models) | `models/whisper/vosk-model-small-en-us-0.15/` |
-| TTS       | `en_US-amy-medium` voice | [Piper Voices](https://github.com/rhasspy/piper/releases) | `models/piper/en_US-amy-medium.onnx` & `.onnx.json` |
-| LLM       | Llama 3 8B Instruct `Q4_K_M` | [Meta Llama 3](https://llama.meta.com/) via community mirrors | `models/llm/llama3-8b-instruct.Q4_K_M.gguf` |
-| Embeddings | `all-MiniLM-L6-v2` (ONNX export) | [Sentence Transformers](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) | `models/embeddings/all-MiniLM-L6-v2/` |
-
-Place each model under the indicated directory. The Docker services mount these paths directly.
-
-## Setup
+If you prefer manual setup:
 
 ```bash
-# Install frontend and API dependencies
+# Install dependencies
 npm run install
 
-# Seed the SQLite database with mock data
+# Seed database
 (cd app/api && npm run seed)
+
+# Download models (see SETUP.md for details)
+# Then start services
+(cd app && docker compose up --build)
 ```
 
 ## Running the Stack
