@@ -1,0 +1,82 @@
+version: "3.8"
+
+services:
+  api:
+    build: ./api
+    command: node dist/index.js
+    ports:
+      - "8080:8080"
+    environment:
+      API_PORT: 8080
+      SQLITE_PATH: /app/db/vocaai.db
+      STT_URL: http://stt:9000
+      STT_WS_URL: ws://stt:9000/stream
+      TTS_URL: http://tts:9010
+      LLM_URL: http://llm:8080/completion
+      EMB_URL: http://emb:9020
+    working_dir: /app
+    volumes:
+      - ./db:/app/db
+      - ./rag:/app/rag
+    depends_on:
+      - stt
+      - tts
+      - llm
+      - emb
+
+  frontend:
+    build: ./frontend
+    command: npm run dev
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8080
+      NEXT_PUBLIC_REALTIME_BASE: ws://localhost:8080
+    ports:
+      - "3000:3000"
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - api
+
+  stt:
+    build: ./services/stt-whisper
+    environment:
+      VOSK_MODEL_PATH: /models/vosk-model-small-en-us-0.15
+    volumes:
+      - ../models/whisper:/models
+    ports:
+      - "9000:9000"
+
+  tts:
+    build: ./services/tts-piper
+    environment:
+      PIPER_VOICE_DIR: /voices
+    volumes:
+      - ../models/piper:/voices
+    ports:
+      - "9010:9010"
+
+  llm:
+    build: ./services/llm
+    environment:
+      MODEL_PATH: /models/TinyLlama-1.1B-Chat-v1.0.Q4_K_M.gguf
+    volumes:
+      - ../models/llm:/models
+    ports:
+      - "8081:8080"
+
+  emb:
+    build: ./services/embeddings
+    environment:
+      SQLITE_PATH: /app/db/vocaai.db
+      INDEX_DIR: /app/db/faiss
+      EMB_HOST: 0.0.0.0
+      EMB_PORT: 9020
+    working_dir: /app
+    volumes:
+      - ./services/embeddings:/app
+      - ./db:/app/db
+      - ./rag:/app/rag
+      - ../models/embeddings:/models
+    ports:
+      - "9020:9020"

@@ -1,0 +1,31 @@
+[
+  {
+    "prompt": "Caller: Hey, when will my product be delivered? Order ID is ORD-10492.",
+    "tags": [
+      "order_status"
+    ],
+    "expected": "Provide delivery ETA and tracking link."
+  },
+  {
+    "prompt": "Caller: I don’t remember the order ID, my email is priya@sample.com.",
+    "tags": [
+      "order_lookup"
+    ],
+    "expected": "Verify identity and locate by email."
+  },
+  {
+    "prompt": "Caller: It shows delayed—why? Can you escalate?",
+    "tags": [
+      "delay",
+      "escalation"
+    ],
+    "expected": "Apologize, cite policy, offer escalation."
+  },
+  {
+    "prompt": "Caller: I want to return the shoes I got yesterday.",
+    "tags": [
+      "return"
+    ],
+    "expected": "Guide through return policy and steps."
+  }
+]
