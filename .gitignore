@@ -1,0 +1,35 @@
+# Node
+node_modules/
+app/**/node_modules/
+app/frontend/.next/
+app/frontend/out/
+
+# Python venvs / caches
+*.pyc
+__pycache__/
+app/services/**/.venv/
+
+# Models & large assets
+models/
+!models/README.md
+app/services/embeddings/**/onnxruntime*/
+
+# Databases / indexes
+app/db/*.db
+app/db/*.db-*
+app/db/faiss/
+
+# Build artifacts
+app/api/dist/
+app/frontend/.turbo/
+
+# OS/editor
+.DS_Store
+*.log
+
+
+services/**/.venv/
+services/**/__pycache__/
+services/**/.pytest_cache/
+services/**/build/
+services/**/models/
